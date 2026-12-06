@@ -1,0 +1,83 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+group = 'com.fnwd'
+version = '0.1'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+base {
+    archivesName = 'Grindstones-Neo-1.21.1'
+}
+
+repositories {
+    maven {
+        url = 'https://maven.blamejared.com/'
+    }
+}
+
+dependencies {
+    compileOnly 'mezz.jei:jei-1.21.1-neoforge:19.51.0.418'
+    runtimeOnly 'mezz.jei:jei-1.21.1-neoforge:19.51.0.418'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
+
+neoForge {
+    version = '21.1.238'
+
+    parchment {
+        mappingsVersion = '2024.11.17'
+        minecraftVersion = '1.21.1'
+    }
+
+    runs {
+        configureEach {
+            gameDirectory = project.file 'run'
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+
+        client {
+            client()
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        'grindstones' {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+final var replaceVersion = tasks.register('replaceVersion', ProcessResources) {
+    final var versionReplacer = [version: version]
+    inputs.properties versionReplacer
+    from 'templates' into 'build/generated/sources/modMetadata'
+    expand versionReplacer
+}
+
+sourceSets.main.resources.srcDir replaceVersion
+neoForge.ideSyncTask replaceVersion
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Jar).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

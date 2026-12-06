@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/FnWD/Grindstones/issues"
+
+[[mods]]
+modId = "grindstones"
+version = "${version}"
+displayName = "Grindstones"
+displayURL = "https://github.com/FnWD/Grindstones"
+authors = "FnWD"
+description = '''
+Infinite grinding.
+'''
+
+[[dependencies.grindstones]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "[21.0.143,)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.grindstones]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "[1.21,1.21.2)"
+    ordering = "NONE"
+    side = "BOTH"
