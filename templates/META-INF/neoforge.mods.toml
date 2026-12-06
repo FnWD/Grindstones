@@ -10,7 +10,7 @@ displayName = "Grindstones"
 displayURL = "https://github.com/FnWD/Grindstones"
 authors = "FnWD"
 description = '''
-Infinite grinding.
+Grind up your materials before you can afford powered crushing machines!
 '''
 
 [[dependencies.grindstones]]
